@@ -8,6 +8,19 @@ Portfolio of Abu Samet Ibna Haque: real estate professional in Dhaka, founder of
 
 Plain HTML5, CSS and JavaScript modules. No framework, no build, no tracking.
 
+## Brand
+
+The look follows the True North Digital brand identity v1.0 (2026).
+
+- **Mint `#36E6B4` is the machine:** primary buttons, links, live states, the AI agent. **Gold `#FFC247` is the human:** your name, your photo frame, founder roles, Dhaka. Keep gold rare.
+- Ground is Navy `#0A1428` and Midnight `#050B18`. On the light theme, text uses Aurora Ink `#065C4B` and Amber Ink `#8A5A00`.
+- Sora Bold for headings, Inter for text, JetBrains Mono for dates and data.
+- Starfield, bearing rule (divider with one tick) and status pills come from the brand elements sheet.
+- The needle mark is `assets/images/true-north-mark.svg`. Never rotate, stretch, outline or recolour it.
+- The site opens dark for everyone, because the brand is dark on screen. The light theme is the visitor's choice.
+
+NorthPay's logo is from its own product brand files. Payment logos match truenorthdigital.tech.
+
 ## Edit the content
 
 Everything on the page comes from [`assets/js/data.js`](assets/js/data.js): profile, availability pill, experience, services, projects, skills, education, links.
@@ -31,7 +44,8 @@ Empty a list (`[]`) and its section and nav link disappear. Set `availability.en
 | Dhaka Landmark Insights Page URL | `projects` in `data.js`, `link` | "Link to be added" |
 | PrimeNest Goods store URL | `projects` in `data.js`, `link` | "Link to be added" |
 | CRM demo URL | `projects` in `data.js` | Links to the product page on truenorthdigital.tech. Never publish demo logins here. |
-| Project pictures | `assets/images/`, then `image: '…'` on a project | Drawn artwork |
+| Logos for Dhaka Landmark Insights and PrimeNest Goods | `assets/images/logos/`, then `logo: '…'` on the project | No logo shown |
+| Project pictures | `assets/images/`, then `image: '…'` on a project | 3D and drawn artwork |
 | SSC year | `education` in `data.js` | Left out |
 | Quontigo AI internship dates | `experience` in `data.js` | Left out |
 
@@ -46,7 +60,8 @@ assets/js/data.js       all content
 assets/js/render.js     content to HTML, used by the browser and by snapshot.mjs
 assets/js/main.js       theme, menu, reveals, filter, form, tilt
 assets/js/github.js     live repository numbers from the GitHub API
-assets/js/three-scene.js  background scene (own WebGL code, no library)
+assets/js/three-scene.js  hero stars turning around true north (own WebGL code)
+assets/js/city.js       3D city block in the Dhaka tile (own WebGL code)
 assets/js/palette.js    Ctrl/Cmd+K menu
 assets/js/assistant.js, faq.js  quick answers, rule-based, from data.js only
 assets/css/styles.css   all styles

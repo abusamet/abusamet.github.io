@@ -15,11 +15,13 @@ const server = http.createServer((q, r) => {
   fs.createReadStream(f).pipe(r);
 });
 
-const og = `<style>@font-face{font-family:S;src:url(/assets/fonts/sora.woff2);font-weight:100 800}*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;font-family:S;color:#f2f5fb;background:radial-gradient(700px 500px at 88% 30%,rgb(201 162 39/.32),transparent),linear-gradient(rgb(150 180 240/.07) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgb(150 180 240/.07) 1px,transparent 1px) 0 0/60px 60px,#0a1f44;padding:0 80px;display:flex;align-items:center;justify-content:space-between}
-h1{font-size:88px;line-height:1.05;letter-spacing:-.045em}h1 b{display:block;color:#dcb543}p{font-size:29px;line-height:1.5;margin-top:26px;color:#c9d3e8}small{display:block;margin-top:34px;font-size:25px;color:#e3bf4d;font-weight:600}
-img{width:376px;height:470px;object-fit:cover;border-radius:28px;border:8px solid #c9a227}</style>
-<div><h1>Abu Samet<b>Ibna Haque</b></h1><p>Real Estate, Dhaka<br>Founder, True North Digital and NorthPay</p><small>abusamet.github.io</small></div><img src="/assets/images/profile.jpg">`;
+const mark = fs.readFileSync(path.join(root, 'assets/images/true-north-mark.svg'), 'utf8');
+const og = `<style>@font-face{font-family:S;src:url(/assets/fonts/sora.woff2);font-weight:100 800}@font-face{font-family:I;src:url(/assets/fonts/inter.woff2);font-weight:100 900}*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;font-family:I;color:#F3F6FC;background:url(/assets/images/stars.svg),#0A1428;padding:0 84px;display:flex;align-items:center;justify-content:space-between}
+h1{font:700 88px/1.04 S;letter-spacing:-.035em}h1 b{display:block;color:#FFC247}p{font-size:30px;line-height:1.5;margin-top:26px;color:#C9D8F2}
+.l{display:flex;align-items:center;gap:18px;margin-top:40px;padding-top:34px;border-top:1px solid #24396B;position:relative}.l:before{content:'';position:absolute;left:0;top:-6px;width:2px;height:11px;background:#36E6B4}.l svg{width:62px}.l b{display:block;font:700 32px/1 S;letter-spacing:-.025em}.l i{display:block;margin-top:7px;font:600 12px/1 I;letter-spacing:.44em;text-indent:.44em;color:#36E6B4}
+img{width:376px;height:470px;object-fit:cover;border-radius:14px;outline:1px solid #FFC247;outline-offset:10px}</style>
+<div><h1>Abu Samet<b>Ibna Haque</b></h1><p>Real Estate, Dhaka<br>Founder, True North Digital and NorthPay</p><div class="l">${mark}<span><b>TRUE NORTH</b><i>DIGITAL</i></span></div></div><img src="/assets/images/profile.jpg">`;
 
 (async () => {
   const only = process.argv[2];
@@ -41,9 +43,10 @@ img{width:376px;height:470px;object-fit:cover;border-radius:28px;border:8px soli
     const svg = fs.readFileSync(path.join(root, 'favicon.svg'), 'utf8');
     for (const s of [180, 192, 512]) {
       await p.setViewportSize({ width: s, height: s });
-      await p.setContent(`<style>body{margin:0;background:#0a1f44}svg{display:block;width:100vw}</style>${svg}`);
+      await p.setContent(`<style>body{margin:0;background:#0A1428}svg{display:block;width:100vw}</style>${svg}`);
       await p.screenshot({ path: path.join(root, `assets/images/icon-${s}.png`) });
     }
+    fs.copyFileSync(path.join(root, 'assets/images/icon-512.png'), path.join(root, 'assets/images/true-north-logo.png'));
   }
   await b.close();
   server.close();

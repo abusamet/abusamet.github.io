@@ -9,7 +9,7 @@ dlg.setAttribute('aria-labelledby', 'ask-title');
 dlg.innerHTML = `<header><div><h2 id="ask-title">Ask about Abu Samet</h2><p>Quick answers, from my profile data</p></div><button class="tool" type="button" data-close aria-label="Close">${icon('close')}</button></header>
 <div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Answers"></div>
 <div class="sugg" role="group" aria-label="Suggested questions">${faq.filter((_, i) => [0, 2, 3, 4, 11, 12].includes(i)).map((f) => `<button type="button">${esc(f.q)}</button>`).join('')}</div>
-<form><label class="sr" for="ask-in">Your question</label><input id="ask-in" autocomplete="off" maxlength="160" placeholder="Ask a question"><button class="btn gold" type="submit" aria-label="Ask">${icon('send')}</button></form>`;
+<form><label class="sr" for="ask-in">Your question</label><input id="ask-in" autocomplete="off" maxlength="160" placeholder="Ask a question"><button class="btn main" type="submit" aria-label="Ask">${icon('send')}</button></form>`;
 document.body.append(dlg);
 const log = dlg.querySelector('.log');
 const input = dlg.querySelector('input');

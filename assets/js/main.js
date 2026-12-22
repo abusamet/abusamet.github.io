@@ -45,13 +45,13 @@ export function toggleTheme() {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   const apply = () => {
     root.dataset.theme = next;
-    $('meta[name="theme-color"]').content = next === 'dark' ? '#0a1f44' : '#f3f5fa';
+    $('meta[name="theme-color"]').content = next === 'dark' ? '#0A1428' : '#F3F6FC';
   };
   try { localStorage.setItem('theme', next); } catch { /* private mode */ }
   if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
   else apply();
 }
-if (root.dataset.theme === 'light') $('meta[name="theme-color"]').content = '#f3f5fa';
+if (root.dataset.theme === 'light') $('meta[name="theme-color"]').content = '#F3F6FC';
 
 /* ---------- actions ---------- */
 const burger = $('[data-action="menu"]');
@@ -88,7 +88,7 @@ document.addEventListener('click', (e) => {
   const st = t.closest('[data-study]');
   if (st) {
     const p = data.projects.find((x) => x.id === st.dataset.study);
-    if (p?.study) { modal.innerHTML = study(p); modal.showModal(); }
+    if (p?.study) { modal.innerHTML = study(p); $$('.a3', modal).forEach((el) => el.classList.add('live')); modal.showModal(); }
   }
   if (t.closest('[data-close]') || t.matches('dialog.modal')) t.closest('dialog').close();
   if (!t.closest('.share') || t.closest('#share-menu a, #share-menu button')) setShare(false);
@@ -131,6 +131,10 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   const below = $$('.reveal').filter((el) => el.getBoundingClientRect().top > fold);
   below.forEach((el) => { el.classList.add('pre'); io.observe(el); });
 }
+
+/* 3D pieces only move while they are on screen. */
+const aio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+$$('.a3').forEach((el) => aio.observe(el));
 
 /* ---------- counters ---------- */
 function countUp(el, to) {
@@ -279,6 +283,9 @@ const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeou
 const later = () => idle(() => {
   import('./github.js').then((m) => m.loadGitHub(data.github, countUp)).catch(() => {});
   const weak = (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+  const city = $('#city');
+  const cio = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; cio.disconnect(); import('./city.js').then((m) => m.start(city, { still: reduced.matches || saveData() || weak })).catch(() => {}); }, { rootMargin: '300px' });
+  cio.observe(city);
   if (!reduced.matches && !saveData() && !weak) import('./three-scene.js').then((m) => m.start($('#scene'))).catch(() => {});
 });
 if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });

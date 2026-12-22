@@ -74,6 +74,7 @@ export const experience = [
     kind: 'founder',
     role: 'Founder',
     org: 'True North Digital',
+    logo: 'mark',
     place: 'Dhaka',
     url: 'https://truenorthdigital.tech',
     points: ['Software, AI sales agents, hosting, marketing and subscriptions for businesses in Bangladesh and worldwide.'],
@@ -82,6 +83,7 @@ export const experience = [
     kind: 'founder',
     role: 'Founder',
     org: 'NorthPay',
+    logo: 'assets/images/logos/northpay.svg',
     place: 'Dhaka',
     url: 'https://www.linkedin.com/company/northpay-bd/',
     points: ['Phone-based payment acceptance for Bangladesh merchants. Sandbox platform built; preparing a merchant pilot with a licensed acquiring partner.'],
@@ -150,10 +152,18 @@ export const experience = [
 // Do not copy prices here; link to the store.
 export const company = {
   name: 'True North Digital',
-  logo: 'assets/images/true-north-logo.jpg',
+  logo: 'assets/images/true-north-logo.png', // for search engines; the page draws the vector mark
+  tagline: 'Built in Bangladesh. Pointed at the world.',
   headline: 'Answer every customer, even at 2 am.',
+  headlineAccent: '2 am', // shown in mint
   intro:
     'My company in Dhaka. Our AI sales agent replies on Messenger and WhatsApp in Bangla, Banglish and English, and hands the team the leads worth calling. We also build software, run hosting and arrange subscriptions.',
+  payments: [
+    { name: 'bKash', logo: 'assets/images/logos/bkash.svg' },
+    { name: 'Nagad', logo: 'assets/images/logos/nagad.svg' },
+    { name: 'Visa', logo: 'assets/images/logos/visa.svg' },
+    { name: 'Mastercard', logo: 'assets/images/logos/mastercard.svg' },
+  ],
   website: 'https://truenorthdigital.tech',
   facebook: 'https://www.facebook.com/truenorthltd',
   instagram: 'https://www.instagram.com/true.northdigital/',
@@ -219,7 +229,8 @@ export const projectFilters = [
 ];
 
 // status: 'Live' | 'Sandbox' | 'In development'
-// art: compass | phone | board | bubbles | skyline | branches | parcel
+// logo: 'mark' (True North needle) or a file in assets/images/logos/. Leave out if there is none.
+// art: mark | phone | board | bubbles | skyline | branches | parcel
 // Replace the drawn artwork with a real picture by adding image: 'assets/images/<file>'.
 // link: null shows "Link to be added" (listed in README under placeholders).
 export const projects = [
@@ -227,7 +238,8 @@ export const projects = [
     id: 'true-north-digital',
     title: 'True North Digital',
     status: 'Live',
-    art: 'compass',
+    art: 'mark',
+    logo: 'mark',
     cats: ['business', 'ai-software'],
     summary: 'Agency, software studio and subscriptions store. 26 services and 105 digital products, paid for in taka.',
     tags: ['AI agents', 'CRM', 'Web applications', 'Hosting'],
@@ -243,6 +255,7 @@ export const projects = [
     title: 'NorthPay',
     status: 'Sandbox',
     art: 'phone',
+    logo: 'assets/images/logos/northpay.svg',
     cats: ['business', 'ai-software'],
     summary: 'SoftPOS and Bangla QR platform that turns a smartphone into a payment terminal. Sandbox stage; it does not process live payments.',
     tags: ['SoftPOS', 'Bangla QR', 'Payments', 'Fintech'],
@@ -258,6 +271,7 @@ export const projects = [
     title: 'Real Estate CRM',
     status: 'Live',
     art: 'board',
+    logo: 'mark',
     cats: ['real-estate', 'ai-software'],
     summary: 'Built for how property is sold here: leads, follow-ups, site visits, allotment and registration, with HR and accounts alongside.',
     tags: ['CRM', 'Sales pipeline', 'HR', 'Accounts'],
@@ -273,6 +287,7 @@ export const projects = [
     title: 'Campus Strangers',
     status: 'Live',
     art: 'bubbles',
+    logo: 'assets/images/logos/campus-strangers.svg',
     cats: ['ai-software'],
     summary: 'Anonymous chat for students of IUB, NSU and AIUB, with topic rooms and moderation, in Bangla and English.',
     tags: ['Realtime chat', 'Moderation', 'Bangla + English', 'Firebase'],
@@ -288,6 +303,7 @@ export const projects = [
     title: 'Open source on GitHub',
     status: 'Live',
     art: 'branches',
+    logo: 'github',
     cats: ['open-source', 'ai-software'],
     summary: 'Bangla F-commerce tools, MCP servers and AI tools. MIT licensed, with tests and CI.',
     tags: ['Python', 'MCP servers', 'F-commerce', 'MIT'],
@@ -366,15 +382,24 @@ export const languages = [
   { name: 'Hindi' },
 ];
 
+// Services he works with. Names and marks belong to their owners.
 export const platforms = [
   { id: 'linkedin', name: 'LinkedIn' },
   { id: 'github', name: 'GitHub' },
   { id: 'whatsapp', name: 'WhatsApp' },
+  { id: 'messenger', name: 'Messenger' },
   { id: 'facebook', name: 'Facebook' },
+  { id: 'instagram', name: 'Instagram' },
   { id: 'vercel', name: 'Vercel' },
   { id: 'cloudflare', name: 'Cloudflare' },
+  { id: 'azure', name: 'Azure' },
+  { id: 'firebase', name: 'Firebase' },
+  { id: 'stripe', name: 'Stripe' },
+  { id: 'paypal', name: 'PayPal' },
+  { id: 'python', name: 'Python' },
+  { id: 'typescript', name: 'TypeScript' },
 ];
-export const marquee = ['AI Sales Agents', 'CRM Implementation', 'Site Visits', 'JV Matchmaking', 'Workflow Automation', 'Web Applications'];
+export const marquee = ['AI Sales Agents', 'CRM Implementation', 'Site Visits', 'JV Matchmaking', 'Workflow Automation', 'Web Applications', 'Lead Qualification', 'Ad Campaigns', 'Account Management', 'Graphic Design', 'HR & Training', 'AI Video Editing', 'Compliance', 'Cloud Deployment'];
 
 export const education = [
   { title: 'BBA, Major in International Business', org: 'Independent University, Bangladesh (IUB)', year: '2024', result: 'CGPA 3.0/4.0' },

@@ -4,6 +4,11 @@
  */
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const icon = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+// True North Digital mark and approved lockups. Never rotate, recolour or outline them.
+export const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#tn-mark"/></svg>`;
+const lockup = (cls = '') => `<span class="lockup ${cls}" role="img" aria-label="True North Digital">${mark()}<span aria-hidden="true"><b>TRUE NORTH</b><i>DIGITAL</i></span></span>`;
+// Product logo tile: the needle, a file, or an icon name.
+const logo = (l) => !l ? '' : `<span class="logo">${l === 'mark' ? mark() : l.includes('/') ? `<img src="${l}" width="40" height="40" loading="lazy" alt="">` : icon(l)}</span>`;
 const ext = 'target="_blank" rel="noopener"';
 const list = (arr, fn) => arr.map(fn).join('');
 const has = (a) => Array.isArray(a) && a.length > 0;
@@ -41,29 +46,37 @@ const plotLines = () => {
   return s;
 };
 const ART = {
-  compass: `<g class="ln"><circle cx="160" cy="90" r="70"/><circle cx="160" cy="90" r="54" stroke-dasharray="2 7"/><path d="M160 6v18M160 156v18M76 90h18M226 90h18"/></g><path class="gd" d="M160 34l12 44-12 12-12-12z"/><path class="wh" d="M160 146l12-44-12-12-12 12z"/><path class="ln" d="M104 90l44-10 12 10-12 10zM216 90l-44-10-12 10 12 10z"/>`,
-  phone: `<g class="ln"><rect x="118" y="18" width="84" height="148" rx="14"/><path d="M148 30h24"/></g><g class="gl"><path d="M222 62q16 28 0 56M238 50q26 40 0 80M254 38q36 52 0 104"/></g><g class="gd"><rect x="134" y="52" width="16" height="16" rx="2"/><rect x="170" y="52" width="16" height="16" rx="2"/><rect x="134" y="88" width="16" height="16" rx="2"/><path d="M156 54h6v6h-6zM156 72h6v6h-6zM168 76h6v6h-6zM180 82h6v6h-6zM158 90h6v6h-6zM170 96h6v8h-6z"/></g><rect class="wh" x="134" y="126" width="52" height="16" rx="8"/>`,
-  board: `<g class="ln">${[0, 1, 2, 3].map((i) => `<rect x="${28 + i * 68}" y="22" width="60" height="136" rx="8"/>`).join('')}</g><g class="gd"><rect x="36" y="46" width="44" height="22" rx="4"/><rect x="172" y="46" width="44" height="22" rx="4"/></g><g class="wh"><rect x="36" y="74" width="44" height="22" rx="4"/><rect x="36" y="102" width="44" height="22" rx="4"/><rect x="104" y="46" width="44" height="22" rx="4"/><rect x="104" y="74" width="44" height="22" rx="4"/><rect x="240" y="46" width="44" height="22" rx="4"/></g><path class="gl" d="M36 34h20M104 34h20M172 34h20M240 34h20"/>`,
   bubbles: `<path class="ln" d="M52 34h118a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H84l-20 16V92H52a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z"/><path class="gd" d="M168 84h100a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14h-8v16l-20-16h-72a14 14 0 0 1-14-14V98a14 14 0 0 1 14-14z"/><g class="wh"><circle cx="88" cy="63" r="5"/><circle cx="111" cy="63" r="5"/><circle cx="134" cy="63" r="5"/></g><path class="dk" d="M176 106h82M176 121h52"/>`,
-  skyline: `<g class="ln"><path d="M20 158h280"/><path d="M40 158V84h38v74M92 158V52h44v106M208 158V70h36v88M256 158v-52h32v52"/><path d="M104 66h20M104 82h20M104 98h20M104 114h20M104 130h20M50 98h18M50 114h18M50 130h18M218 86h16M218 102h16M218 118h16M218 134h16"/></g><path class="gd" d="M150 158V38l22-16 22 16v120z"/><path class="dk" d="M162 56h20M162 74h20M162 92h20M162 110h20M162 128h20"/>`,
   branches: `<g class="ln"><path d="M44 90h232"/><path d="M84 90c30 0 22-46 56-46h60c30 0 24 46 52 46"/></g><path class="gl" d="M112 90c26 0 22 46 52 46h64"/><g class="gd"><circle cx="164" cy="136" r="8"/><circle cx="228" cy="136" r="8"/><circle cx="276" cy="90" r="10"/></g><g class="wh"><circle cx="44" cy="90" r="8"/><circle cx="84" cy="90" r="6"/><circle cx="140" cy="44" r="7"/><circle cx="200" cy="44" r="7"/></g>`,
-  parcel: `<path class="ln" d="M160 26l78 34v66l-78 36-78-36V60z"/><path class="ln" d="M82 60l78 36 78-36M160 96v66"/><path class="gd" d="M112 46l78 35v26l-16 8V88L97 53z"/>`,
 };
-export const art = (name) => `<svg class="art" viewBox="0 0 320 180" aria-hidden="true">${ART[name] || ART.compass}</svg>`;
+// Solid objects built from CSS 3D faces. Sizes are in px inside a fixed stage.
+const cuboid = (x, y, w, d, h, cls = '') => `<b class="cub ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px;--h:${h}px;--d:${d}px;--w:${w}px"><i class="tp"></i><i class="fr"></i><i class="rt"></i></b>`;
+const QR = '<svg viewBox="0 0 60 60" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 4h18v18H4zM9 9v8h8V9zM38 4h18v18H38zM43 9v8h8V9zM4 38h18v18H4zM9 43v8h8v-8zM27 4h5v7h-5zM27 16h5v11h-5zM4 27h11v5H4zM20 27h5v5h-5zM38 27h5v5h-5zM49 27h7v5h-7zM32 32h6v6h-6zM27 43h5v13h-5zM38 43h7v5h-7zM50 38h6v6h-6zM43 51h6v5h-6zM52 50h4v6h-4z"/></svg>';
+const ART3D = {
+  // The needle never tilts (brand rule): only the rings around it move.
+  mark: () => `<div class="rings"><i></i><i></i><i></i></div>${mark('big')}`,
+  phone: () => `<div class="ph3">${'<i class="slab"></i>'.repeat(5)}<div class="scr"><img src="assets/images/logos/northpay.svg" width="34" height="34" alt="">${QR}</div><i class="wave"></i><i class="wave"></i><i class="wave"></i></div>`,
+  board: () => `<div class="bd3">${[[3, 1], [2], [1, 3], [2]].map((col, i) => `<div class="col"><u></u>${col.map((n) => `<i class="k k${n}${i === 2 && n === 1 ? ' up' : ''}"></i>`).join('')}</div>`).join('')}</div>`,
+  skyline: () => `<div class="iso">${cuboid(6, 8, 34, 34, 62)}${cuboid(58, 4, 30, 30, 96)}${cuboid(108, 10, 32, 32, 48)}${cuboid(2, 60, 32, 32, 40)}${cuboid(52, 54, 38, 38, 118, 'hi')}${cuboid(110, 62, 30, 30, 76)}${cuboid(10, 112, 30, 30, 30)}${cuboid(62, 112, 30, 30, 54)}${cuboid(112, 112, 28, 28, 36)}</div>`,
+  parcel: () => `<div class="iso box3">${cuboid(28, 28, 94, 94, 76, 'pack')}</div>`,
+};
+export const art = (name) => ART3D[name]
+  ? `<div class="a3 a3-${name}" aria-hidden="true">${ART3D[name]()}</div>`
+  : `<svg class="art" viewBox="0 0 320 180" aria-hidden="true">${ART[name] || ''}</svg>`;
 
 /* ---------- sections ---------- */
 const header = (d) => `
 <div class="bar">
-  <a class="brand" href="#top" aria-label="${esc(d.profile.name)}, back to top"><img class="avatar" src="${d.profile.avatar}" width="40" height="40" alt="" data-photo><span>${esc(d.profile.name)}</span></a>
+  <a class="brand" href="#top" aria-label="${esc(d.profile.name)}, back to top"><img class="avatar" src="${d.profile.avatar}" width="40" height="40" alt="" data-photo>${mark()}<span>${esc(d.profile.name)}</span></a>
   <nav id="nav" aria-label="Main">
     <ul>${list(navItems(d), ([id, label]) => `<li><a href="#${id}">${label}</a></li>`)}</ul>
     <button class="btn ghost nav-ask" type="button" data-action="ask">${icon('chat')}Quick answers</button>
   </nav>
   <div class="tools">
-    <button class="tool key" type="button" data-action="palette" aria-label="Open command menu" aria-keyshortcuts="Control+K Meta+K">${icon('search')}<kbd aria-hidden="true">Ctrl K</kbd></button>
+    <button class="tool key" type="button" data-action="palette" aria-keyshortcuts="Control+K Meta+K"><span class="sr">Open command menu</span>${icon('search')}<kbd aria-hidden="true">Ctrl K</kbd></button>
     <button class="tool" type="button" data-action="theme" aria-label="Switch colour theme"><span class="morph">${icon('sun')}${icon('moon')}</span></button>
     <a class="tool" href="${d.socials[0].url}" ${ext} aria-label="LinkedIn profile">${icon('linkedin')}</a>
-    <a class="btn gold small" href="#contact">Work with me</a>
+    <a class="btn main small" href="#contact">Work with me</a>
     <button class="tool burger" type="button" data-action="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">${icon('menu')}${icon('close')}</button>
   </div>
 </div>
@@ -79,7 +92,7 @@ const hero = (d) => {
     <p class="titles">${list(p.titles, (t) => `<span>${esc(t)}</span> `)}</p>
     <p class="intro">${esc(p.intro)}</p>
     <div class="cta">
-      <a class="btn gold" href="#projects">View my work</a>
+      <a class="btn main" href="#projects">View my work</a>
       <a class="btn" href="${p.cv}" download>${icon('download')}Download CV</a>
       <a class="btn" href="${waLink(d)}" ${ext}>${icon('whatsapp')}Chat on WhatsApp</a>
     </div>
@@ -100,8 +113,8 @@ const hero = (d) => {
         <div class="photo"><img src="${p.photo}" width="640" height="800" alt="${esc(p.name)} in a navy suit and white shirt" fetchpriority="high" data-photo><b class="mono" aria-hidden="true">${p.initials}</b></div>
         <div class="plate"><strong>${esc(p.name)}</strong><span>${esc(p.location)}</span></div>
         <i class="glare" aria-hidden="true"></i>
-        <span class="chip3 c1" aria-hidden="true">${icon('bot')}True North Digital</span>
-        <span class="chip3 c2" aria-hidden="true">${icon('tap')}NorthPay</span>
+        <span class="chip3 c1" aria-hidden="true">${mark()}True North Digital</span>
+        <span class="chip3 c2" aria-hidden="true"><img src="assets/images/logos/northpay.svg" width="20" height="20" alt="">NorthPay</span>
         <span class="chip3 c3" aria-hidden="true">${icon('pin')}Dhaka</span>
       </div>
     </div>
@@ -112,8 +125,9 @@ const hero = (d) => {
 
 const marquee = (d) => {
   if (!has(d.marquee)) return '';
-  const row = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${list(d.platforms, (p, i) => `<li class="plat">${icon(p.id)}${p.name}</li>${d.marquee[d.platforms.indexOf(p)] ? `<li>${esc(d.marquee[d.platforms.indexOf(p)])}</li>` : ''}`)}</ul>`;
-  return `<div class="track">${row(false)}${row(true)}</div>`;
+  const logos = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${list(d.platforms, (p) => `<li class="plat">${icon(p.id)}${p.name}</li>`)}</ul>`;
+  const words = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${list(d.marquee, (m) => `<li>${esc(m)}</li>`)}</ul>`;
+  return `<div class="track">${logos(false)}${logos(true)}</div><div class="track back">${words(false)}${words(true)}</div>`;
 };
 
 const about = (d) => {
@@ -133,11 +147,11 @@ const about = (d) => {
   </div>
   <div class="bento">
     <figure class="tile t-photo reveal"><img src="${p.photoFull}" width="800" height="1000" loading="lazy" decoding="async" alt="${esc(p.name)} standing with one hand in his pocket" data-photo></figure>
-    <a class="tile t-company reveal" href="#company"><img src="${d.company.logo}" width="96" height="96" loading="lazy" alt=""><h3>${esc(d.company.name)}</h3><p>My software, AI and digital services company in Dhaka.</p><span class="go">See what we do ${icon('down')}</span></a>
+    <a class="tile t-company reveal" href="#company"><span class="icon-tile">${mark()}</span><h3>${esc(d.company.name)}</h3><p>My software, AI and digital services company in Dhaka.</p><span class="go">See what we do ${icon('down')}</span></a>
     <a class="tile t-agent reveal" href="${d.company.flagship.url}" ${ext}><h3>AI sales agent</h3><p>Answers in Bangla, Banglish and English, then hands over the leads worth calling.</p><div class="mini" aria-hidden="true"><q>${esc(d.company.flagship.chat[0].text)}</q><q>${esc(d.company.flagship.chat[1].text)}</q></div><span class="go">Try it ${icon('arrow')}</span></a>
     ${np ? `<button class="tile t-pay reveal" type="button" data-study="northpay">${art('phone')}<h3>NorthPay</h3><p>A smartphone as a payment terminal.</p><span class="badge sandbox">Sandbox</span></button>` : ''}
     <a class="tile t-git reveal" href="#github"><h3>${icon('github')}Open source</h3><p><b data-live="repos" data-live-hide></b> public repositories for Bangla commerce, property and AI agents.</p></a>
-    <div class="tile t-place reveal"><svg viewBox="0 0 320 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${plotLines()}</svg><h3>${esc(p.location)}</h3><p>${d.languages.map((l) => l.name).join(', ')}. Working with clients in Bangladesh and worldwide.</p></div>
+    <div class="tile t-place reveal"><canvas id="city" aria-hidden="true"></canvas><svg viewBox="0 0 320 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${plotLines()}</svg><h3>${esc(p.location)}</h3><p>${d.languages.map((l) => l.name).join(', ')}. Working with clients in Bangladesh and worldwide.</p></div>
   </div>
 </div>`;
 };
@@ -156,7 +170,7 @@ const experience = (d) => {
   return `<div class="wrap">
   ${head('Experience', 'Property sales by day, products of my own alongside.')}
   <div class="xp">
-    ${has(f) ? `<div class="founder"><h3 class="sub">What I run</h3><ul>${list(f, (e) => `<li class="reveal"><p class="r">${esc(e.role)}</p><h4>${esc(e.org)}</h4><p>${esc(e.points[0] || '')}</p>${e.url ? `<a class="under" href="${e.url}" ${ext}>${e.url.includes('linkedin') ? 'LinkedIn page' : 'Website'} ${icon('arrow')}</a>` : ''}</li>`)}</ul></div>` : ''}
+    ${has(f) ? `<div class="founder"><h3 class="sub">What I run</h3><ul>${list(f, (e) => `<li class="reveal"><div class="who">${logo(e.logo)}<div><p class="r">${esc(e.role)}</p><h4>${esc(e.org)}</h4></div></div><p>${esc(e.points[0] || '')}</p>${e.url ? `<a class="under" href="${e.url}" ${ext}>${e.url.includes('linkedin') ? 'LinkedIn page' : 'Website'} ${icon('arrow')}</a>` : ''}</li>`)}</ul></div>` : ''}
     <div><h3 class="sub">Employment</h3><ol class="timeline">${list(j, role)}</ol></div>
   </div></div>`;
 };
@@ -167,13 +181,14 @@ const company = (d) => {
   const f = c.flagship;
   return `<div class="wrap">
   <div class="co-top reveal">
-    <img class="co-logo" src="${c.logo}" width="512" height="512" loading="lazy" decoding="async" alt="True North Digital logo: navy and gold compass">
+    <div class="plaque"><div class="a3 rings" aria-hidden="true"><i></i><i></i><i></i></div>${lockup('stacked')}<p>${esc(c.tagline)}</p></div>
     <div>
       <h2>${esc(c.name)}</h2>
-      <p class="co-line">${esc(c.headline)}</p>
+      <p class="co-line">${esc(c.headline).replace(c.headlineAccent, `<em>${c.headlineAccent}</em>`)}</p>
       <p class="lead">${esc(c.intro)}</p>
       <ul class="plain">${list(c.facts, (x) => `<li>${esc(x)}</li>`)}</ul>
-      <div class="cta"><a class="btn gold" href="${c.website}" ${ext}>Visit truenorthdigital.tech ${icon('arrow')}</a><a class="btn" href="${c.facebook}" ${ext}>${icon('facebook')}Facebook Page</a><a class="btn" href="${c.instagram}" ${ext}>${icon('instagram')}Instagram</a></div>
+      <ul class="pays" aria-label="Ways to pay">${list(c.payments, (x) => `<li><img src="${x.logo}" alt="${x.name}" width="64" height="30" loading="lazy"></li>`)}</ul>
+      <div class="cta"><a class="btn main" href="${c.website}" ${ext}>Visit truenorthdigital.tech ${icon('arrow')}</a><a class="btn" href="${c.facebook}" ${ext}>${icon('facebook')}Facebook Page</a><a class="btn" href="${c.instagram}" ${ext}>${icon('instagram')}Instagram</a></div>
     </div>
   </div>
   <div class="flag reveal">
@@ -181,9 +196,9 @@ const company = (d) => {
       <ul class="ticks">${list(f.points, (x) => `<li>${icon('check')}${esc(x)}</li>`)}</ul>
       <a class="btn" href="${f.url}" ${ext}>Try the demo ${icon('arrow')}</a></div>
     <div class="flag-demo">
-      <p class="note">Sample conversation</p>
+      <p class="note"><span>AI sales agent</span><span>Sample conversation</span></p>
       <ol class="chat">${list(f.chat, (m) => `<li class="${m.from}"><span class="sr">${m.from === 'agent' ? 'Agent' : 'Customer'}: </span>${esc(m.text)}</li>`)}</ol>
-      <dl class="lead-card">${list(f.result, ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+      <dl class="lead-card">${list(f.result, ([k, v]) => `<div><dt>${k}</dt><dd${v === 'Hot' ? ' class="badge sandbox"' : ''}>${v}</dd></div>`)}</dl>
     </div>
   </div>
   <div class="groups">${list(c.groups, (g) => `<article class="group glass reveal"><h3>${icon(g.icon)}<span>${esc(g.name)}</span><b>${g.services.length}</b></h3><ul>${list(g.services, (s) => `<li>${esc(s)}</li>`)}</ul></article>`)}
@@ -195,7 +210,7 @@ const statusClass = (s) => ({ Live: 'live', Sandbox: 'sandbox' })[s] || 'dev';
 const card = (d) => (p) => `
 <article class="proj glass reveal" data-cats="${p.cats.join(' ')}" data-text="${esc([p.title, p.summary, ...p.tags].join(' ').toLowerCase())}">
   <div class="shot">${p.image ? `<img src="${p.image}" width="640" height="360" loading="lazy" alt="${esc(p.title)}">` : art(p.art)}<span class="badge ${statusClass(p.status)}">${p.status}</span></div>
-  <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+  <div class="body"><div class="who">${logo(p.logo)}<h3>${esc(p.title)}</h3></div><p>${esc(p.summary)}</p>
   <ul class="tags">${list(p.tags, (t) => `<li>${esc(t)}</li>`)}</ul>
   <div class="acts">${p.link ? `<a class="under" href="${p.link.url}" ${ext}>${esc(p.link.label)} ${icon('arrow')}</a>` : '<span class="todo" data-placeholder>Link to be added</span>'}${p.study ? `<button class="under" type="button" data-study="${p.id}">Case study</button>` : ''}</div></div>
 </article>`;
@@ -207,7 +222,7 @@ export const study = (p) => `
 <h3>Problem</h3><p>${esc(p.study.problem)}</p><h3>What I built</h3><p>${esc(p.study.built)}</p>
 <h3>Stack and skills</h3><ul class="tags">${list(p.tags, (t) => `<li>${esc(t)}</li>`)}</ul>
 <h3>Status</h3><p>${esc(p.study.status)}</p>
-<div class="cta">${[p.link, p.link2].filter(Boolean).map((l, i) => `<a class="btn${i ? '' : ' gold'}" href="${l.url}" ${ext}>${esc(l.label)} ${icon('arrow')}</a>`).join('')}</div></div>`;
+<div class="cta">${[p.link, p.link2].filter(Boolean).map((l, i) => `<a class="btn${i ? '' : ' main'}" href="${l.url}" ${ext}>${esc(l.label)} ${icon('arrow')}</a>`).join('')}</div></div>`;
 
 const projects = (d) => {
   if (!has(d.projects)) return '';
@@ -259,7 +274,7 @@ const cvRole = (e) => `<li><div class="cv-row"><h4>${esc(e.role)}, ${esc(e.org)}
 const resume = (d) => {
   const p = d.profile;
   return `<div class="wrap">
-  <div class="gh-head reveal no-print"><h2>Résumé</h2><div class="cta"><a class="btn gold" href="${p.cv}" download>${icon('download')}Download CV</a><button class="btn js-only" type="button" data-action="print">${icon('print')}Print</button></div></div>
+  <div class="gh-head reveal no-print"><h2>Résumé</h2><div class="cta"><a class="btn main" href="${p.cv}" download>${icon('download')}Download CV</a><button class="btn js-only" type="button" data-action="print">${icon('print')}Print</button></div></div>
   <article class="paper" aria-label="Résumé of ${esc(p.name)}">
     <header><h3>${esc(p.name)}</h3><p>${p.titles.map(esc).join(' · ')}</p>
       <p class="cv-contact"><span>${p.location}</span> <a href="mailto:${p.email}">${p.email}</a> <a href="tel:+${p.phoneDigits}">${p.phone}</a> <a href="${d.socials[0].url}" ${ext}>linkedin.com/in/abusamet</a> <a href="${p.siteUrl}">abusamet.github.io</a></p></header>
@@ -298,7 +313,7 @@ const contact = (d) => {
       ${field('reach', 'Email or phone', 'autocomplete="email" maxlength="120"')}
       ${field('subject', 'Subject', 'maxlength="120"')}
       ${field('message', 'Message', 'rows="5" maxlength="1500"', 'textarea')}
-      <div class="cta"><button class="btn gold" type="submit" value="wa">${icon('whatsapp')}Send on WhatsApp</button><button class="btn" type="submit" value="mail">${icon('mail')}Send by email</button></div>
+      <div class="cta"><button class="btn main" type="submit" value="wa">${icon('whatsapp')}Send on WhatsApp</button><button class="btn" type="submit" value="mail">${icon('mail')}Send by email</button></div>
       <p class="hint">This opens WhatsApp or your email app with the message filled in. Nothing is stored on this site.</p>
       <p class="sent" role="status" aria-live="polite"></p>
     </form>
@@ -309,6 +324,7 @@ const footer = (d) => `<div class="wrap">
   <div><p class="fname">${esc(d.profile.name)}</p><p>Real estate, software and AI from Dhaka.</p></div>
   <ul class="flinks">${list(navItems(d), ([id, l]) => `<li><a href="#${id}">${l}</a></li>`)}</ul>
   <ul class="social">${list(d.socials, (s) => `<li><a href="${s.url}" ${ext} aria-label="${esc(s.label)}">${icon(s.id)}</a></li>`)}</ul>
+  <a class="foot-brand" href="${d.company.website}" ${ext}><small>Founder of</small>${lockup()}</a>
   <p class="copy">© 2026 ${esc(d.profile.name)} · ${esc(d.profile.location)}</p></div>`;
 
 const jsonld = (d) => {
